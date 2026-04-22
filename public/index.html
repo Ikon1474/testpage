@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Payment Form</title>
+</head>
+<body style="text-align:center; font-family:Arial;">
+
+<h2>Customer Request</h2>
+
+<input type="text" id="epic" placeholder="EPIC NO"><br><br>
+<input type="text" id="mobile" placeholder="MOBILE NO"><br><br>
+
+<h3>Scan & Pay</h3>
+<img src="qr.jpg" width="200"><br>
+
+<p>Amount: ₹100</p>
+
+<input type="file" id="screenshot"><br><br>
+
+<button onclick="submitData()">Submit</button>
+
+<script>
+function submitData() {
+  let epic = document.getElementById("epic").value;
+  let mobile = document.getElementById("mobile").value;
+  let file = document.getElementById("screenshot").files[0];
+
+  let formData = new FormData();
+  formData.append("epic", epic);
+  formData.append("mobile", mobile);
+  formData.append("screenshot", file);
+
+  fetch("/submit", {
+    method: "POST",
+    body: formData
+  })
+  .then(res => res.json())
+  .then(data => alert("Submitted"));
+}
+</script>
+
+</body>
+</html>

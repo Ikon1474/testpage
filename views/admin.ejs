@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Panel</title>
+  <style>
+    body { font-family: Arial; text-align: center; }
+    table { margin: auto; border-collapse: collapse; }
+    td, th { padding: 10px; border: 1px solid #ccc; }
+    img { width: 100px; }
+  </style>
+</head>
+<body>
+
+<h2>Admin Panel</h2>
+
+<table>
+  <tr>
+    <th>EPIC</th>
+    <th>Mobile</th>
+    <th>Screenshot</th>
+    <th>Status</th>
+    <th>Action</th>
+  </tr>
+
+  <% requests.forEach(r => { %>
+    <tr>
+      <td><%= r.epic %></td>
+      <td><%= r.mobile %></td>
+      <td><img src="/uploads/<%= r.screenshot %>" /></td>
+      <td><%= r.status %></td>
+      <td><a href="/approve/<%= r.id %>">Approve</a></td>
+    </tr>
+  <% }) %>
+
+</table>
+
+</body>
+</html>
